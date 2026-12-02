@@ -1,0 +1,54 @@
+/* Hallmark · shape: Long Document · genre: editorial · theme: brand
+ * paper: oklch(96% 0.006 85) · accent: oklch(42% 0.08 155) · display: Alexandria · body: Readex Pro · hero: text-led, the email as the one action · nav: a wordmark and the three pages, the other language last · footer: who runs the app and the contact address · signature: the one email address, set as the support page's action
+ * axes: light/geometric-sans/chromatic-green · posture: text-led · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E5 S3 R4 V3 · weakest: S (a legal page has little to show), kept to type, measure and the brand's green on links only */
+/* waive 58: the privacy policy and terms are legal texts that must be read whole; their length is the content. */
+/* waive 13-shape-inline-heads: legal sections keep real h2 headings so people can find a clause and screen readers can jump to it. */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root { --gutter: 32px; }
+
+.wrap { width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+.skip { position: absolute; inset-inline-start: var(--space-md); top: -100px; padding: var(--space-xs) var(--space-sm); background: var(--color-ink); color: var(--color-paper); border-radius: var(--radius-card); z-index: var(--z-modal); }
+.skip:focus-visible { top: var(--space-md); }
+
+.bar { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.bar-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 64px; flex-wrap: wrap; padding-block: var(--space-sm); }
+.wordmark { font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); letter-spacing: var(--tracking-display); text-decoration: none; color: var(--color-ink); }
+.bar nav { display: flex; gap: var(--space-lg); flex-wrap: wrap; font-size: var(--text-sm); }
+.bar nav a { color: var(--color-muted); text-decoration: none; padding-block: var(--space-2xs); }
+.bar nav a:hover { color: var(--color-ink); text-decoration: underline; }
+.bar nav a[aria-current="page"] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+
+.doc { padding-block: var(--space-2xl) var(--space-3xl); }
+.doc h1 { font-size: var(--text-display-s); max-width: 18ch; margin-bottom: var(--space-lg); }
+.doc h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); letter-spacing: normal; margin: var(--space-xl) 0 var(--space-sm); }
+.doc p, .doc li { line-height: 1.7; color: var(--color-ink-2); }
+.doc p + p { margin-top: var(--space-md); }
+.doc ul { margin: var(--space-sm) 0 0; padding-inline-start: var(--space-lg); }
+.doc li + li { margin-top: var(--space-xs); }
+.doc a { color: var(--color-accent); text-decoration-thickness: 1px; }
+.doc a:hover { text-decoration-thickness: 2px; }
+.doc .lead { color: var(--color-ink); margin-bottom: var(--space-md); }
+.doc .updated { color: var(--color-muted); font-size: var(--text-sm); margin-bottom: var(--space-lg); }
+
+.action { display: inline-block; font-family: var(--font-display); font-weight: 500; font-size: var(--text-lg); color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.action:hover { color: var(--color-ink); }
+
+.foot { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-xl) var(--space-2xl); font-size: var(--text-sm); color: var(--color-muted); }
+.foot p + p { margin-top: var(--space-xs); }
+.foot a { color: var(--color-ink); }
+
+a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 2px; }
+a:active, .action:active { color: var(--color-ink); text-decoration-thickness: 3px; }
+
+[dir="rtl"] .doc h1, [dir="rtl"] .doc h2, [dir="rtl"] .wordmark { letter-spacing: normal; }
+[dir="rtl"] .doc p, [dir="rtl"] .doc li { line-height: 1.85; }
+
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; }
+  .doc { padding-block: var(--space-xl) var(--space-2xl); }
+  .bar nav { gap: var(--space-md); }
+}
